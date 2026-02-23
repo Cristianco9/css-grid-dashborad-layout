@@ -1,0 +1,255 @@
+/* ========================
+BASE
+======================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-base);
+    font-size: 1.6rem;
+    background: linear-gradient(135deg, var(--color-bg), var(--color-surface));
+    color: var(--color-text);
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 var(--spacing) 0;
+}
+
+/* ========================
+GRID LAYOUT
+======================== */
+
+.app-layout {
+    max-width: 140rem;
+    height: 100vh;
+    margin: auto;
+    padding: var(--spacing);
+    display: grid;
+    gap: var(--spacing);
+}
+
+/* ========================
+HEADER
+======================== */
+
+.header {
+    background: linear-gradient(135deg, var(--color-surface-light), var(--color-surface));
+    padding: var(--spacing);
+    border-radius: var(--radius);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+}
+
+.top-nav a {
+    margin-left: var(--spacing);
+    font-size: 1.4rem;
+}
+
+/* ========================
+SIDEBAR
+======================== */
+
+.sidebar {
+    background: var(--color-surface);
+    padding: var(--spacing);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    padding: 0.8rem 0;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sidebar li:hover {
+    color: var(--color-accent);
+}
+
+/* ========================
+CONTENT
+======================== */
+
+.content {
+    display: grid;
+    gap: var(--spacing);
+}
+
+/* ========================
+CARDS
+======================== */
+
+.card {
+    background: var(--color-surface-light);
+    padding: var(--spacing);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.highlight {
+    border: 1px solid var(--color-accent);
+    box-shadow: 0 0 20px var(--color-accent-glow);
+}
+
+/* ========================
+PROGRESS BAR
+======================== */
+
+.progress-bar {
+    margin-top: var(--spacing);
+    height: 0.8rem;
+    background-color: #374151;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 68%;
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+}
+
+/* ========================
+IMAGE
+======================== */
+
+.card-image {
+    width: 100%;
+    height: 16rem;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: var(--spacing);
+}
+
+/* ========================
+TASK LIST
+======================== */
+
+.task-list {
+    margin-top: var(--spacing);
+    padding-left: 1.6rem;
+    color: var(--color-muted);
+}
+
+/* ========================
+FOOTER
+======================== */
+
+.footer {
+    background: var(--color-bg);
+    padding: var(--spacing);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.footer-grid {
+    display: grid;
+    gap: var(--spacing);
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    margin-bottom: var(--spacing);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--color-surface-light);
+    padding-top: var(--spacing);
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 1.4rem;
+}
+
+/* ========================
+RESPONSIVE
+======================== */
+
+/* Mobile */
+@media (max-width: 60rem) {
+
+    .app-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "content"
+            "footer";
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Tablet + Small Desktop (961px → 1440px) */
+@media (min-width: 60.1rem) and (max-width: 144rem) {
+
+    .app-layout {
+        grid-template-columns: 28rem 1fr;
+        grid-template-areas:
+            "header header"
+            "sidebar content"
+            "footer footer";
+    }
+
+    .header { grid-area: header; }
+    .sidebar { grid-area: sidebar; }
+    .content { 
+        grid-area: content;
+        grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+    }
+    .footer { grid-area: footer; }
+}
+
+
+/* Large Desktop (1441px+) */
+@media (min-width: 144.1rem) {
+
+    .app-layout {
+        grid-template-columns: 32rem 1fr;
+        grid-template-areas:
+            "header header"
+            "sidebar content"
+            "footer footer";
+    }
+
+    .top-nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .content {
+        grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+    }
+}
