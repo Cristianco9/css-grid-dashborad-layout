@@ -1,0 +1,24 @@
+/* ========================
+DESIGN SYSTEM VARIABLES
+======================== */
+:root {
+
+    /* Colors */
+    --color-bg: #0b1120;
+    --color-surface: #111827;
+    --color-surface-light: #1f2937;
+    --color-accent: #3b82f6;
+    --color-accent-glow: rgba(59, 130, 246, 0.4);
+    --color-text: #f3f4f6;
+    --color-muted: #9ca3af;
+
+    /* Layout */
+    --spacing: 2rem;
+    --radius: 1.6rem;
+
+    /* Shadow */
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+
+    /* Typography */
+    --font-base: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
